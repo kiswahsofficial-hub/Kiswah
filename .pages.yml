@@ -1,0 +1,29 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: products
+    label: Products
+    type: collection
+    path: products
+    fields:
+      - name: title
+        label: Outfit Name
+        type: string
+      - name: price
+        label: Price
+        type: string
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - New In
+            - Unstitched
+            - Ready to Wear
+            - Luxury Pret
+            - Sale
+      - name: image
+        label: Photo
+        type: image
