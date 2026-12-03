@@ -724,3 +724,46 @@
       <!-- Item 3 -->
       <article class="product-card" data-cat="luxury">
         <div class="
+<div id="cms-products" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 20px;"></div>
+
+<script>
+(async function () {
+  const box = document.getElementById("cms-products");
+  if (!box) return;
+
+  const apiUrl = "https://api.github.com/repos/kiswahsofficial-hub/Kiswah/contents/products";
+  try {
+    const res = await fetch(apiUrl);
+    if (!res.ok) return;
+    const files = await res.json();
+
+    for (const file of files) {
+      if (!file.name.endsWith(".md")) continue;
+      const raw = await (await fetch(file.download_url)).text();
+      const data = {};
+      raw.split("\n").forEach((line) => {
+        const idx = line.indexOf(":");
+        if (idx > -1) {
+          const key = line.slice(0, idx).trim();
+          const val = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+          data[key] = val;
+        }
+      });
+
+      const card = document.createElement("div");
+      card.style.border = "1px solid #e5e5e5";
+      card.style.padding = "12px";
+      card.style.background = "#ffffff";
+      card.innerHTML = `
+        ${data.image ? `<img src="${data.image}" alt="${data.title || ""}" style="width:100%;height:260px;object-fit:cover;display:block;margin-bottom:10px;">` : ""}
+        <div style="font-weight:600;">${data.title || ""}</div>
+        <div>${data.price ? `AED ${data.price}` : ""}</div>
+        <div style="font-size:0.85rem;color:#666;">${data.category || ""}</div>
+      `;
+      box.appendChild(card);
+    }
+  } catch (e) {
+    console.error("CMS load failed", e);
+  }
+})();
+</script>
