@@ -7,7 +7,6 @@ content:
     label: Products
     path: products
     type: collection
-    create: true
     fields:
       - name: title
         label: Outfit Name
@@ -21,11 +20,7 @@ content:
         label: Category
         type: select
         options:
-          values:
-            - Ready to Wear
-            - Unstitched
-            - Pret
-            - Luxury
+          values: [Ready to Wear, Unstitched, Pret, Luxury]
         required: true
       - name: badge
         label: Tag (Optional)
