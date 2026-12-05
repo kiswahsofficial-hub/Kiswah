@@ -28,7 +28,7 @@ content:
             - Luxury
         required: true
       - name: badge
-        label: Tag (Optional, e.g. New Arrival)
+        label: Tag (Optional)
         type: string
       - name: image
         label: Photo
@@ -53,17 +53,17 @@ content:
         label: Hero Banner Image
         type: image
       - name: whatsapp
-        label: WhatsApp Number (with country code, e.g. 923001234567)
+        label: WhatsApp Number
         type: string
       - name: jazzcash
-        label: JazzCash Account Name & Number
+        label: JazzCash Account
         type: string
       - name: easypaisa
-        label: EasyPaisa Account Name & Number
+        label: EasyPaisa Account
         type: string
       - name: bank_account
-        label: Bank Name, Account Title & IBAN / Account Number
+        label: Bank Account Details
         type: string
       - name: footer_note
-        label: Footer Description
+        label: Footer Note
         type: string
