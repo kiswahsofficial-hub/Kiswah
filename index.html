@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KISWAH — Ready to Wear, Unstitched &amp; Luxury Pret</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <title>KISWAH</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -12,758 +11,367 @@
       --ink: #161616;
       --muted: #6e6a64;
       --border: #e6e2da;
-      --accent: #8c2d19; /* Rich terracotta/crimson sale & highlight tone */
-      --gold: #a67c52;
+      --accent: #8c2d19;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.5;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    /* 1. Top Announcement Bar */
     .topbar {
       background: #161616;
       color: #ffffff;
       text-align: center;
       font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.55rem 1rem;
+      letter-spacing: 0.04em;
+      padding: 8px 12px;
+      min-height: 34px;
     }
-
-    /* 2. Centered Editorial Header */
     header {
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
     }
-
-    .header-top {
-      max-width: 1320px;
+    .header-inner {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0.9rem 1.25rem;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      padding: 16px 20px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
     }
-
-    .header-left {
-      font-size: 0.82rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-
     .brand {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 700;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-    }
-
-    .brand img {
-      height: 40px;
-      width: auto;
-      display: block;
-    }
-
-    .header-right {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 1.1rem;
-      font-size: 0.85rem;
-    }
-
-    .bag-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 0.42rem 0.85rem;
-      border-radius: 2px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .bag-btn:hover {
-      border-color: var(--ink);
-    }
-
-    .main-nav {
-      border-top: 1px solid #f0ede7;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      padding: 0.68rem 1rem;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .main-nav a:hover,
-    .main-nav a.active-link {
-      color: var(--accent);
-    }
-
-    .main-nav a.sale-link {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* 3. Full-Width Hero Banner */
-    .hero {
-      position: relative;
-      min-height: 74vh;
-      background: linear-gradient(120deg, #1d1916 0%, #3d2c24 55%, #634839 100%);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 4rem 1.5rem;
-    }
-
-    .hero-inner {
-      max-width: 720px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 0.35rem 0.9rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.8rem);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      line-height: 1.12;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1rem;
-      opacity: 0.88;
-      margin-bottom: 1.8rem;
-    }
-
-    .btn-white {
-      display: inline-block;
-      background: #ffffff;
-      color: #161616;
-      padding: 0.85rem 2rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border: 1px solid #ffffff;
-      transition: all 0.2s ease;
-    }
-
-    .btn-white:hover {
-      background: transparent;
-      color: #ffffff;
-    }
-
-    /* 4. Circular Category Row (Signature Khaadi/Khaddi Look) */
-    .cat-strip {
-      max-width: 1320px;
+      text-decoration: none;
+      color: var(--ink);
       margin: 0 auto;
-      padding: 2.75rem 1.25rem 1.5rem;
     }
-
-    .cat-grid {
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      min-height: 260px;
       display: flex;
+      align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 2rem;
-    }
-
-    .cat-item {
       text-align: center;
-      width: 112px;
+      padding: 48px 20px;
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 24px 32px;
+      max-width: 620px;
+      border: 1px solid var(--border);
+    }
+    .hero-box h1 {
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .filters {
+      max-width: 1240px;
+      margin: 28px auto 12px;
+      padding: 0 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       cursor: pointer;
     }
-
-    .cat-circle {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 0.65rem;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      padding: 4px;
-      transition: transform 0.2s ease;
-    }
-
-    .cat-item:hover .cat-circle {
-      transform: translateY(-3px);
-    }
-
-    .cat-fill {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .c1 { background: #3b2d26; }
-    .c2 { background: #5a3e31; }
-    .c3 { background: #263338; }
-    .c4 { background: #6b4c35; }
-    .c5 { background: #8c2d19; }
-
-    .cat-item span {
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-    }
-
-    /* 5. Product Catalog Section */
-    .catalog {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 3.5rem;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 1.75rem;
-    }
-
-    .section-title h2 {
-      font-size: 1.55rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .section-title p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 0.3rem;
-    }
-
-    .filter-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
-    }
-
-    .filter-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 0.48rem 1.1rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-    }
-
     .filter-btn.active {
       background: var(--ink);
       color: #ffffff;
       border-color: var(--ink);
     }
-
     .product-grid {
+      max-width: 1240px;
+      margin: 20px auto 48px;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.4rem;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
     }
-
     .product-card {
+      border: 1px solid var(--border);
       background: #ffffff;
       display: flex;
       flex-direction: column;
     }
-
     .product-media {
       position: relative;
+      background: var(--surface);
       aspect-ratio: 3 / 4;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 0.85rem;
-      color: #ffffff;
     }
-
-    .p1 { background: linear-gradient(160deg, #4b382f, #2a211c); }
-    .p2 { background: linear-gradient(160deg, #27383c, #172225); }
-    .p3 { background: linear-gradient(160deg, #694b3c, #3c2a21); }
-    .p4 { background: linear-gradient(160deg, #4f2622, #291311); }
-    .p5 { background: linear-gradient(160deg, #3e3a34, #201e1b); }
-    .p6 { background: linear-gradient(160deg, #2c352d, #181e19); }
-    .p7 { background: linear-gradient(160deg, #5e4736, #32251c); }
-    .p8 { background: linear-gradient(160deg, #3a2936, #1e151c); }
-
-    .badge {
-      align-self: flex-start;
-      background: #ffffff;
-      color: #161616;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.55rem;
-    }
-
-    .badge.sale {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .fabric-note {
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-
-    .quick-add {
+    .product-media img {
       width: 100%;
-      background: rgba(255, 255, 255, 0.94);
-      color: #161616;
-      border: none;
-      padding: 0.65rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 0.6rem;
-      transition: background 0.2s ease, color 0.2s ease;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-
-    .quick-add:hover {
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
       background: #161616;
       color: #ffffff;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 8px;
     }
-
     .product-info {
-      padding: 0.8rem 0.1rem 0.4rem;
-    }
-
-    .product-title {
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 0.2rem;
-    }
-
-    .product-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
-
-    .price-row {
+      padding: 14px;
       display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.9rem;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .product-title {
       font-weight: 600;
+      font-size: 0.98rem;
     }
-
-    .old-price {
+    .product-cat {
+      font-size: 0.8rem;
       color: var(--muted);
-      text-decoration: line-through;
-      font-weight: 400;
-      font-size: 0.82rem;
     }
-
-    .sale-price {
-      color: var(--accent);
+    .product-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 2px;
     }
-
-    /* 6. Mid-Page Editorial Campaign Banner */
-    .campaign {
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+    .btn-order, .btn-wa {
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border: 1px solid var(--ink);
+      text-decoration: none;
+    }
+    .btn-order {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .btn-wa {
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .payments-strip {
       background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 4rem 1.25rem;
-      text-align: center;
+      padding: 28px 20px;
     }
-
-    .campaign-inner {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .campaign h3 {
-      font-size: 1.85rem;
-      font-weight: 400;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-    }
-
-    .campaign p {
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .btn-dark {
-      display: inline-block;
-      background: var(--ink);
-      color: #ffffff;
-      padding: 0.8rem 1.8rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    /* 7. Footer */
-    footer {
-      background: #141414;
-      color: #d6d2cb;
-      padding: 3.5rem 1.25rem 2rem;
-    }
-
-    .footer-grid {
-      max-width: 1320px;
+    .payments-inner {
+      max-width: 1240px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
-      gap: 2rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid #2b2b2b;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
     }
-
-    footer h4 {
-      color: #ffffff;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.9rem;
-    }
-
-    footer p,
-    footer li {
-      font-size: 0.85rem;
-      color: #a8a39b;
-      list-style: none;
-      margin-bottom: 0.45rem;
-    }
-
-    .news-box {
-      display: flex;
-      margin-top: 0.6rem;
-    }
-
-    .news-box input {
-      flex: 1;
-      padding: 0.65rem 0.8rem;
-      border: 1px solid #3a3a3a;
-      background: #1f1f1f;
-      color: #ffffff;
-      font-size: 0.85rem;
-    }
-
-    .news-box button {
+    .pay-box {
       background: #ffffff;
-      color: #141414;
-      border: none;
-      padding: 0 1rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 16px;
     }
-
-    .footer-bottom {
-      max-width: 1320px;
-      margin: 1.5rem auto 0;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
+    .pay-box h4 {
       font-size: 0.8rem;
-      color: #8a857d;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
-
-    /* Slide-Out Shopping Bag Drawer */
-    .drawer-backdrop {
+    .pay-box p {
+      font-size: 0.88rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+    }
+    /* Website Order Modal */
+    .modal-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      display: none;
-      z-index: 40;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(380px, 92vw);
-      height: 100vh;
-      background: #ffffff;
+      background: rgba(0, 0, 0, 0.55);
       z-index: 50;
-      display: none;
-      flex-direction: column;
-      padding: 1.5rem;
-    }
-
-    .drawer.open,
-    .drawer-backdrop.open {
-      display: flex;
-    }
-
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
+      justify-content: center;
+      padding: 16px;
     }
-
-    .drawer-items {
-      flex: 1;
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      max-height: 90vh;
       overflow-y: auto;
-      padding: 1rem 0;
     }
-
-    .bag-row {
+    .modal h3 { margin-bottom: 6px; font-size: 1.1rem; }
+    .modal-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      font: inherit;
+      font-size: 0.9rem;
+    }
+    .pay-details-preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+    }
+    .modal-actions {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid #f0ede7;
-      font-size: 0.88rem;
+      gap: 10px;
     }
-
-    .drawer-foot {
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-    }
-
-    @media (max-width: 980px) {
-      .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .header-left {
-        display: none;
-      }
-
-      .header-top {
-        grid-template-columns: 1fr auto;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .product-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
+    .modal-actions button {
+      flex: 1;
+      padding: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--ink);
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Announcement Bar -->
-  <div class="topbar">
-    Complimentary Delivery Across UAE on Orders Above AED 250 · New Festive Edit Live
-  </div>
+  <div class="topbar" id="cms-announcement"></div>
 
-  <!-- Centered Header -->
   <header>
-    <div class="header-top">
-      <div class="header-left">UAE · Worldwide Shipping</div>
-
-      <a href="#" class="brand">
-        <img src="logo.png" alt="KISWAH" onerror="this.style.display='none'" />
-        <span>KISWAH</span>
-      </a>
-
-      <div class="header-right">
-        <button class="bag-btn" id="openBagBtn">Bag (<span id="bagCount">0</span>)</button>
-      </div>
+    <div class="header-inner">
+      <a href="#" class="brand">KISWAH</a>
     </div>
-
-    <nav class="main-nav">
-      <a href="#catalog" data-cat="all" class="nav-filter active-link">New In</a>
-      <a href="#catalog" data-cat="unstitched" class="nav-filter">Unstitched</a>
-      <a href="#catalog" data-cat="pret" class="nav-filter">Ready To Wear</a>
-      <a href="#catalog" data-cat="luxury" class="nav-filter">Luxury Pret</a>
-      <a href="#catalog" data-cat="sale" class="nav-filter sale-link">Sale</a>
-    </nav>
   </header>
 
-  <!-- Full-Width Hero Banner -->
-  <section class="hero">
-    <div class="hero-inner">
-      <span class="hero-tag">Signature Festive &amp; Lawn Edit</span>
-      <h1>Timeless Craft, Woven for Today</h1>
-      <p>
-        Discover intricate embroidery, breathable pure fabrics, and refined silhouettes designed by KISWAH.
-      </p>
-      <a href="#catalog" class="btn-white">Explore Collection</a>
+  <section class="hero" id="cms-hero">
+    <div class="hero-box">
+      <h1 id="cms-hero-title">KISWAH</h1>
+      <p id="cms-hero-subtitle"></p>
     </div>
   </section>
 
-  <!-- Circular Category Bubbles -->
-  <section class="cat-strip" aria-label="Shop by Category">
-    <div class="cat-grid">
-      <div class="cat-item" data-cat="unstitched">
-        <div class="cat-circle"><div class="cat-fill c1">3-Piece</div></div>
-        <span>Unstitched</span>
+  <nav class="filters" id="category-filters">
+    <button class="filter-btn active" data-cat="All">All</button>
+    <button class="filter-btn" data-cat="Ready to Wear">Ready to Wear</button>
+    <button class="filter-btn" data-cat="Unstitched">Unstitched</button>
+    <button class="filter-btn" data-cat="Pret">Pret</button>
+    <button class="filter-btn" data-cat="Luxury">Luxury</button>
+  </nav>
+
+  <main class="product-grid" id="cms-products">
+    <div class="empty-state">Loading collection...</div>
+  </main>
+
+  <section class="payments-strip">
+    <div class="payments-inner">
+      <div class="pay-box">
+        <h4>JazzCash</h4>
+        <p id="pay-jazzcash">Add details in CMS Store Settings</p>
       </div>
-      <div class="cat-item" data-cat="pret">
-        <div class="cat-circle"><div class="cat-fill c2">Pret</div></div>
-        <span>Ready To Wear</span>
+      <div class="pay-box">
+        <h4>EasyPaisa</h4>
+        <p id="pay-easypaisa">Add details in CMS Store Settings</p>
       </div>
-      <div class="cat-item" data-cat="luxury">
-        <div class="cat-circle"><div class="cat-fill c3">Luxury</div></div>
-        <span>Festive Formals</span>
-      </div>
-      <div class="cat-item" data-cat="pret">
-        <div class="cat-circle"><div class="cat-fill c4">Co-Ords</div></div>
-        <span>Daily Essentials</span>
-      </div>
-      <div class="cat-item" data-cat="sale">
-        <div class="cat-circle"><div class="cat-fill c5">Up to 30%</div></div>
-        <span>Season Sale</span>
+      <div class="pay-box">
+        <h4>Bank Transfer</h4>
+        <p id="pay-bank">Add details in CMS Store Settings</p>
       </div>
     </div>
   </section>
 
-  <!-- 4-Column Product Grid -->
-  <section class="catalog" id="catalog">
-    <div class="section-title">
-      <h2>Featured Collection</h2>
-      <p>Handpicked ensembles crafted with fine embroidery and pure textiles</p>
+  <footer id="cms-footer">KISWAH</footer>
+
+  <!-- Online Website Order Modal -->
+  <div class="modal-backdrop" id="order-modal">
+    <div class="modal">
+      <h3 id="modal-item-title">Place Order</h3>
+      <div class="modal-sub" id="modal-item-price"></div>
+
+      <form id="website-order-form">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="cust-name" required />
+        </div>
+        <div class="field">
+          <label>Phone / WhatsApp Number</label>
+          <input type="tel" id="cust-phone" required />
+        </div>
+        <div class="field">
+          <label>Delivery Address & City</label>
+          <textarea id="cust-address" rows="2" required></textarea>
+        </div>
+        <div class="field">
+          <label>Payment Method</label>
+          <select id="cust-payment">
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="JazzCash">JazzCash</option>
+            <option value="EasyPaisa">EasyPaisa</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div class="pay-details-preview" id="modal-pay-info">
+          Cash on Delivery selected.
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="close-modal" style="background:#fff;color:#161616;">Cancel</button>
+          <button type="submit" style="background:#161616;color:#fff;">Confirm Order</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <div class="filter-bar">
-      <button class="filter-btn active" data-cat="all">All Pieces</button>
-      <button class="filter-btn" data-cat="unstitched">Unstitched</button>
-      <button class="filter-btn" data-cat="pret">Ready To Wear</button>
-      <button class="filter-btn" data-cat="luxury">Luxury Pret</button>
-      <button class="filter-btn" data-cat="sale">Sale</button>
-    </div>
-
-    <div class="product-grid" id="productGrid">
-      <!-- Item 1 -->
-      <article class="product-card" data-cat="unstitched">
-        <div class="product-media p1">
-          <span class="badge">New Arrival</span>
-          <div>
-            <div class="fabric-note">3 Piece · Embroidered Lawn</div>
-            <button class="quick-add" data-name="Zari Embroidered 3-Piece Suit" data-price="240">+ Add to Bag</button>
-          </div>
-        </div>
-        <div class="product-info">
-          <div class="product-title">Zari Embroidered 3-Piece Suit</div>
-          <div class="product-meta">Unstitched · Chiffon Dupatta</div>
-          <div class="price-row"><span>AED 240</span></div>
-        </div>
-      </article>
-
-      <!-- Item 2 -->
-      <article class="product-card" data-cat="pret">
-        <div class="product-media p2">
-          <span class="badge">Bestseller</span>
-          <div>
-            <div class="fabric-note">2 Piece · Pure Cambric</div>
-            <button class="quick-add" data-name="Kiswah Classic Straight Kurta Set" data-price="195">+ Add to Bag</button>
-          </div>
-        </div>
-        <div class="product-info">
-          <div class="product-title">Kiswah Classic Straight Kurta Set</div>
-          <div class="product-meta">Ready to Wear · XS – XL</div>
-          <div class="price-row"><span>AED 195</span></div>
-        </div>
-      </article>
-
-      <!-- Item 3 -->
-      <article class="product-card" data-cat="luxury">
-        <div class="
-<div id="cms-products" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 20px;"></div>
-
-<script>
-(async function () {
-  const box = document.getElementById("cms-products");
-  if (!box) return;
-
-  const apiUrl = "https://api.github.com/repos/kiswahsofficial-hub/Kiswah/contents/products";
-  try {
-    const res = await fetch(apiUrl);
-    if (!res.ok) return;
-    const files = await res.json();
-
-    for (const file of files) {
-      if (!file.name.endsWith(".md")) continue;
-      const raw = await (await fetch(file.download_url)).text();
-      const data = {};
-      raw.split("\n").forEach((line) => {
-        const idx = line.indexOf(":");
-        if (idx > -1) {
-          const key = line.slice(0, idx).trim();
-          const val = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
-          data[key] = val;
-        }
-      });
-
-      const card = document.createElement("div");
-      card.style.border = "1px solid #e5e5e5";
-      card.style.padding = "12px";
-      card.style.background = "#ffffff";
-      card.innerHTML = `
-        ${data.image ? `<img src="${data.image}" alt="${data.title || ""}" style="width:100%;height:260px;object-fit:cover;display:block;margin-bottom:10px;">` : ""}
-        <div style="font-weight:600;">${data.title || ""}</div>
-        <div>${data.price ? `AED ${data.price}` : ""}</div>
-        <div style="font-size:0.85rem;color:#666;">${data.category || ""}</div>
-      `;
-      box.appendChild(card);
-    }
-  } catch (e) {
-    console.error("CMS load failed", e);
-  }
-})();
-</script>
+  <script src="/cms-loader.js" defer></script>
+</body>
+</html>
