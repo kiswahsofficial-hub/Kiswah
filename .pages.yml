@@ -5,25 +5,65 @@ media:
 content:
   - name: products
     label: Products
-    type: collection
     path: products
+    type: collection
+    create: true
     fields:
       - name: title
         label: Outfit Name
         type: string
+        required: true
       - name: price
-        label: Price
+        label: Price (PKR)
         type: string
+        required: true
       - name: category
         label: Category
         type: select
         options:
           values:
-            - New In
-            - Unstitched
             - Ready to Wear
-            - Luxury Pret
-            - Sale
+            - Unstitched
+            - Pret
+            - Luxury
+        required: true
+      - name: badge
+        label: Tag (Optional, e.g. New Arrival)
+        type: string
       - name: image
         label: Photo
         type: image
+        required: true
+
+  - name: settings
+    label: Store Settings & Payments
+    path: content/settings.yml
+    type: file
+    fields:
+      - name: announcement
+        label: Top Announcement Bar
+        type: string
+      - name: hero_title
+        label: Hero Heading
+        type: string
+      - name: hero_subtitle
+        label: Hero Subtitle
+        type: string
+      - name: hero_image
+        label: Hero Banner Image
+        type: image
+      - name: whatsapp
+        label: WhatsApp Number (with country code, e.g. 923001234567)
+        type: string
+      - name: jazzcash
+        label: JazzCash Account Name & Number
+        type: string
+      - name: easypaisa
+        label: EasyPaisa Account Name & Number
+        type: string
+      - name: bank_account
+        label: Bank Name, Account Title & IBAN / Account Number
+        type: string
+      - name: footer_note
+        label: Footer Description
+        type: string
