@@ -1,5 +1,7 @@
 (async function () {
   const repo = "kiswahsofficial-hub/Kiswah";
+  const branch = "main";
+  const rawBase = `https://raw.githubusercontent.com/${repo}/${branch}`;
   const box = document.getElementById("cms-products");
   const filtersContainer = document.getElementById("category-filters");
   let allProducts = [];
@@ -32,6 +34,26 @@
       }
     });
     return obj;
+  }
+
+  async function listGitHubFolder(folderPath) {
+    const cacheKey = `kiswah_dir_${folderPath}`;
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repo}/contents/${folderPath}?ref=${branch}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          const names = data.map((f) => f.name);
+          try { localStorage.setItem(cacheKey, JSON.stringify(names)); } catch (_) {}
+          return names;
+        }
+      }
+    } catch (_) {}
+    try {
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) return JSON.parse(cached);
+    } catch (_) {}
+    return [];
   }
 
   function applySettingsToDom() {
@@ -89,15 +111,12 @@
     });
   }
 
-  // 1. Load Store Settings
+  // 1. Load Store Settings directly from raw GitHub (no API rate limit)
   try {
-    const sRes = await fetch(`https://api.github.com/repos/${repo}/contents/content/settings.yml?t=${Date.now()}`);
+    const sRes = await fetch(`${rawBase}/content/settings.yml?t=${Date.now()}`);
     if (sRes.ok) {
-      const sJson = await sRes.json();
-      if (sJson.download_url) {
-        const sText = await (await fetch(sJson.download_url)).text();
-        settings = { ...settings, ...parseSimpleYaml(sText) };
-      }
+      const sText = await sRes.text();
+      settings = { ...settings, ...parseSimpleYaml(sText) };
     }
   } catch (e) {
     console.error("Failed to load settings", e);
@@ -132,53 +151,33 @@
     renderProducts(activeCategory);
   }
 
-  // 2. Load CMS Categories from content/categories
-  try {
-    const cRes = await fetch(`https://api.github.com/repos/${repo}/contents/content/categories?t=${Date.now()}`);
-    if (cRes.ok) {
-      const cFiles = await cRes.json();
-      if (Array.isArray(cFiles)) {
-        for (const file of cFiles) {
-          if (!file.download_url) continue;
-          if (!/\.(md|yml|yaml|json)$/i.test(file.name)) continue;
-          const raw = await (await fetch(file.download_url)).text();
-          let catData = {};
-          if (file.name.endsWith(".json")) {
-            try { catData = JSON.parse(raw); } catch (_) {}
-          } else {
-            catData = parseSimpleYaml(raw);
-          }
-          if (catData.name) {
-            addCategoryFilterButton(catData.name);
-          }
-        }
-      }
-    }
-  } catch (e) {
-    console.error("Failed to load categories", e);
+  // 2. Load CMS Categories
+  const catNames = await listGitHubFolder("content/categories");
+  for (const fileName of catNames) {
+    if (!/\.(md|yml|yaml|json)$/i.test(fileName)) continue;
+    try {
+      const res = await fetch(`${rawBase}/content/categories/${encodeURIComponent(fileName)}?t=${Date.now()}`);
+      if (!res.ok) continue;
+      const raw = await res.text();
+      const catData = fileName.endsWith(".json") ? JSON.parse(raw) : parseSimpleYaml(raw);
+      if (catData.name) addCategoryFilterButton(catData.name);
+    } catch (_) {}
   }
 
   // 3. Load CMS Products
-  try {
-    const res = await fetch(`https://api.github.com/repos/${repo}/contents/products?t=${Date.now()}`);
-    if (res.ok) {
-      const files = await res.json();
-      if (Array.isArray(files)) {
-        for (const file of files) {
-          if (!file.name.endsWith(".md") || !file.download_url) continue;
-          const raw = await (await fetch(file.download_url)).text();
-          const parsed = parseSimpleYaml(raw);
-          if (parsed.title || parsed.price || parsed.image) {
-            allProducts.push(parsed);
-            if (parsed.category) {
-              addCategoryFilterButton(parsed.category);
-            }
-          }
-        }
+  const productNames = await listGitHubFolder("products");
+  for (const fileName of productNames) {
+    if (!fileName.endsWith(".md")) continue;
+    try {
+      const res = await fetch(`${rawBase}/products/${encodeURIComponent(fileName)}?t=${Date.now()}`);
+      if (!res.ok) continue;
+      const raw = await res.text();
+      const parsed = parseSimpleYaml(raw);
+      if (parsed.title || parsed.price || parsed.image) {
+        allProducts.push(parsed);
+        if (parsed.category) addCategoryFilterButton(parsed.category);
       }
-    }
-  } catch (e) {
-    console.error("Failed to load products", e);
+    } catch (_) {}
   }
 
   function renderProducts(category) {
@@ -228,14 +227,10 @@
     });
   }
 
-  // 4. Bind Existing Category Filter Buttons
   document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      selectCategory(btn.dataset.cat || "All");
-    });
+    btn.addEventListener("click", () => selectCategory(btn.dataset.cat || "All"));
   });
 
-  // 5. Online Website Order Modal
   const modal = document.getElementById("order-modal");
   const paySelect = document.getElementById("cust-payment");
   const payPreview = document.getElementById("modal-pay-info");
