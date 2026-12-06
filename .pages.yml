@@ -7,6 +7,7 @@ content:
     label: Products
     path: products
     type: collection
+    format: json
     fields:
       - name: title
         label: Outfit Name
@@ -32,6 +33,7 @@ content:
     label: Categories
     path: content/categories
     type: collection
+    format: json
     fields:
       - name: name
         label: Category Name
