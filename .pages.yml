@@ -18,7 +18,9 @@ content:
         required: true
       - name: category
         label: Category
-        type: string
+        type: select
+        options:
+          values: [Ready to Wear, Unstitched, Pret, Luxury]
         required: true
       - name: badge
         label: Tag (Optional)
