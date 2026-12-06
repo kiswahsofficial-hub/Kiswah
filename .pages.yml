@@ -18,9 +18,7 @@ content:
         required: true
       - name: category
         label: Category
-        type: select
-        options:
-          values: [Ready to Wear, Unstitched, Pret, Luxury]
+        type: string
         required: true
       - name: badge
         label: Tag (Optional)
@@ -30,8 +28,21 @@ content:
         type: image
         required: true
 
+  - name: categories
+    label: Categories
+    path: content/categories
+    type: collection
+    fields:
+      - name: name
+        label: Category Name
+        type: string
+        required: true
+      - name: order
+        label: Sort Order
+        type: number
+
   - name: settings
-    label: Store Settings & Payments
+    label: Store Settings
     path: content/settings.yml
     type: file
     fields:
@@ -50,15 +61,20 @@ content:
       - name: whatsapp
         label: WhatsApp Number
         type: string
-      - name: jazzcash
-        label: JazzCash Account
+      - name: phone
+        label: Display Phone Number
         type: string
-      - name: easypaisa
-        label: EasyPaisa Account
+      - name: facebook
+        label: Facebook URL
         type: string
-      - name: bank_account
-        label: Bank Account Details
+      - name: instagram
+        label: Instagram URL
         type: string
+      - name: tiktok
+        label: TikTok URL
+        type: string
+      - name: youtube
+        label: YouTube URL
       - name: footer_note
         label: Footer Note
         type: string
