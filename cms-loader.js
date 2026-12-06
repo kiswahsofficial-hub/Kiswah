@@ -1,22 +1,27 @@
 (async function () {
   const repo = "kiswahsofficial-hub/Kiswah";
   const box = document.getElementById("cms-products");
+  const filtersContainer = document.getElementById("category-filters");
   let allProducts = [];
+  let activeCategory = "All";
+
   let settings = {
     announcement: "",
     hero_title: "KISWAH",
     hero_subtitle: "",
     hero_image: "",
     whatsapp: "",
-    jazzcash: "",
-    easypaisa: "",
-    bank_account: "",
-    footer_note: "KISWAH"
+    phone: "",
+    facebook: "",
+    instagram: "",
+    tiktok: "",
+    youtube: "",
+    footer_note: ""
   };
 
   function parseSimpleYaml(text) {
     const obj = {};
-    text.split("\n").forEach((line) => {
+    text.split(/\r?\n/).forEach((line) => {
       const trimmed = line.trim();
       if (!trimmed || trimmed === "---" || trimmed.startsWith("#")) return;
       const idx = trimmed.indexOf(":");
@@ -29,44 +34,147 @@
     return obj;
   }
 
-  // 1. Load Store Settings & Payment Details
-  try {
-    const sRes = await fetch(`https://api.github.com/repos/${repo}/contents/content/settings.yml`);
-    if (sRes.ok) {
-      const sJson = await sRes.json();
-      const sText = await (await fetch(sJson.download_url)).text();
-      settings = { ...settings, ...parseSimpleYaml(sText) };
+  function applySettingsToDom() {
+    const annEl = document.getElementById("cms-announcement");
+    if (annEl) annEl.textContent = settings.announcement || "Welcome to KISWAH";
+
+    const hTitle = document.getElementById("cms-hero-title");
+    if (hTitle && settings.hero_title) hTitle.textContent = settings.hero_title;
+
+    const hSub = document.getElementById("cms-hero-subtitle");
+    if (hSub) hSub.textContent = settings.hero_subtitle || "";
+
+    const heroEl = document.getElementById("cms-hero");
+    if (heroEl && settings.hero_image) {
+      heroEl.style.backgroundImage = `url('${settings.hero_image}')`;
     }
-  } catch (e) {}
 
-  const annEl = document.getElementById("cms-announcement");
-  if (annEl) annEl.textContent = settings.announcement || "Welcome to KISWAH";
+    const footerNoteEl = document.getElementById("cms-footer-note");
+    if (footerNoteEl && settings.footer_note) {
+      footerNoteEl.textContent = settings.footer_note;
+    }
 
-  const hTitle = document.getElementById("cms-hero-title");
-  if (hTitle && settings.hero_title) hTitle.textContent = settings.hero_title;
+    const phoneEl = document.getElementById("cms-phone");
+    if (phoneEl && settings.phone) {
+      phoneEl.textContent = settings.phone;
+    }
 
-  const hSub = document.getElementById("cms-hero-subtitle");
-  if (hSub) hSub.textContent = settings.hero_subtitle || "";
+    const waDigits = (settings.whatsapp || "").replace(/\D/g, "");
+    if (waDigits) {
+      const waUrl = `https://wa.me/${waDigits}`;
+      const waFloat = document.getElementById("cms-wa-float");
+      if (waFloat) waFloat.href = waUrl;
 
-  const heroEl = document.getElementById("cms-hero");
-  if (heroEl && settings.hero_image) {
-    heroEl.style.backgroundImage = `url('${settings.hero_image}')`;
+      const waText = document.getElementById("cms-wa-text");
+      if (waText) {
+        waText.href = waUrl;
+        waText.textContent = `WhatsApp +${waDigits}`;
+      }
+
+      const trackOrder = document.getElementById("cms-track-order");
+      if (trackOrder) {
+        trackOrder.href = `${waUrl}?text=${encodeURIComponent("Hi KISWAH, I would like to track my order")}`;
+      }
+    }
+
+    const socialMap = {
+      "cms-facebook": settings.facebook,
+      "cms-instagram": settings.instagram,
+      "cms-tiktok": settings.tiktok,
+      "cms-youtube": settings.youtube
+    };
+    Object.entries(socialMap).forEach(([id, url]) => {
+      const el = document.getElementById(id);
+      if (el && url) el.href = url;
+    });
   }
 
-  if (settings.jazzcash) document.getElementById("pay-jazzcash").textContent = settings.jazzcash;
-  if (settings.easypaisa) document.getElementById("pay-easypaisa").textContent = settings.easypaisa;
-  if (settings.bank_account) document.getElementById("pay-bank").textContent = settings.bank_account;
-  if (settings.footer_note) document.getElementById("cms-footer").textContent = settings.footer_note;
-
-  // 2. Load CMS Products
+  // 1. Load Store Settings
   try {
-    const res = await fetch(`https://api.github.com/repos/${repo}/contents/products`);
+    const sRes = await fetch(`https://api.github.com/repos/${repo}/contents/content/settings.yml?t=${Date.now()}`);
+    if (sRes.ok) {
+      const sJson = await sRes.json();
+      if (sJson.download_url) {
+        const sText = await (await fetch(sJson.download_url)).text();
+        settings = { ...settings, ...parseSimpleYaml(sText) };
+      }
+    }
+  } catch (e) {
+    console.error("Failed to load settings", e);
+  }
+  applySettingsToDom();
+
+  function addCategoryFilterButton(categoryName) {
+    if (!filtersContainer || !categoryName) return;
+    const cleanName = String(categoryName).trim();
+    if (!cleanName) return;
+
+    const existing = Array.from(filtersContainer.querySelectorAll(".filter-btn")).find(
+      (btn) => (btn.dataset.cat || "").toLowerCase() === cleanName.toLowerCase()
+    );
+    if (existing) return existing;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-btn";
+    btn.dataset.cat = cleanName;
+    btn.textContent = cleanName;
+    btn.addEventListener("click", () => selectCategory(cleanName));
+    filtersContainer.appendChild(btn);
+    return btn;
+  }
+
+  function selectCategory(category) {
+    activeCategory = category || "All";
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.classList.toggle("active", (b.dataset.cat || "").toLowerCase() === activeCategory.toLowerCase());
+    });
+    renderProducts(activeCategory);
+  }
+
+  // 2. Load CMS Categories from content/categories
+  try {
+    const cRes = await fetch(`https://api.github.com/repos/${repo}/contents/content/categories?t=${Date.now()}`);
+    if (cRes.ok) {
+      const cFiles = await cRes.json();
+      if (Array.isArray(cFiles)) {
+        for (const file of cFiles) {
+          if (!file.download_url) continue;
+          if (!/\.(md|yml|yaml|json)$/i.test(file.name)) continue;
+          const raw = await (await fetch(file.download_url)).text();
+          let catData = {};
+          if (file.name.endsWith(".json")) {
+            try { catData = JSON.parse(raw); } catch (_) {}
+          } else {
+            catData = parseSimpleYaml(raw);
+          }
+          if (catData.name) {
+            addCategoryFilterButton(catData.name);
+          }
+        }
+      }
+    }
+  } catch (e) {
+    console.error("Failed to load categories", e);
+  }
+
+  // 3. Load CMS Products
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/contents/products?t=${Date.now()}`);
     if (res.ok) {
       const files = await res.json();
-      for (const file of files) {
-        if (!file.name.endsWith(".md")) continue;
-        const raw = await (await fetch(file.download_url)).text();
-        allProducts.push(parseSimpleYaml(raw));
+      if (Array.isArray(files)) {
+        for (const file of files) {
+          if (!file.name.endsWith(".md") || !file.download_url) continue;
+          const raw = await (await fetch(file.download_url)).text();
+          const parsed = parseSimpleYaml(raw);
+          if (parsed.title || parsed.price || parsed.image) {
+            allProducts.push(parsed);
+            if (parsed.category) {
+              addCategoryFilterButton(parsed.category);
+            }
+          }
+        }
       }
     }
   } catch (e) {
@@ -76,9 +184,10 @@
   function renderProducts(category) {
     if (!box) return;
     box.innerHTML = "";
-    const filtered = category === "All"
+    const targetCat = category || "All";
+    const filtered = targetCat.toLowerCase() === "all"
       ? allProducts
-      : allProducts.filter((p) => (p.category || "").toLowerCase() === category.toLowerCase());
+      : allProducts.filter((p) => (p.category || "").trim().toLowerCase() === targetCat.trim().toLowerCase());
 
     if (!filtered.length) {
       box.innerHTML = `<div class="empty-state">No outfits added in this category yet. Add items in Pages CMS.</div>`;
@@ -94,6 +203,7 @@
 
       const card = document.createElement("article");
       card.className = "product-card";
+      card.dataset.cat = item.category || "";
       card.innerHTML = `
         <div class="product-media">
           ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
@@ -110,70 +220,75 @@
         </div>
       `;
 
-      card.querySelector(".btn-order").addEventListener("click", () => openOrderModal(item));
+      const orderBtn = card.querySelector(".btn-order");
+      if (orderBtn) {
+        orderBtn.addEventListener("click", () => openOrderModal(item));
+      }
       box.appendChild(card);
     });
   }
 
-  // 3. Category Filter Buttons
+  // 4. Bind Existing Category Filter Buttons
   document.querySelectorAll(".filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProducts(btn.dataset.cat);
+      selectCategory(btn.dataset.cat || "All");
     });
   });
 
-  // 4. Online Website Order Modal + Payment Details Preview
+  // 5. Online Website Order Modal
   const modal = document.getElementById("order-modal");
   const paySelect = document.getElementById("cust-payment");
   const payPreview = document.getElementById("modal-pay-info");
+  const closeModalBtn = document.getElementById("close-modal");
+  const orderForm = document.getElementById("website-order-form");
   let selectedItem = null;
 
   function updatePayPreview() {
-    const method = paySelect.value;
-    if (method === "JazzCash") {
-      payPreview.textContent = settings.jazzcash ? `Send payment to JazzCash: ${settings.jazzcash}` : "JazzCash details not set in CMS yet.";
-    } else if (method === "EasyPaisa") {
-      payPreview.textContent = settings.easypaisa ? `Send payment to EasyPaisa: ${settings.easypaisa}` : "EasyPaisa details not set in CMS yet.";
-    } else if (method === "Bank Transfer") {
-      payPreview.textContent = settings.bank_account ? `Transfer to Bank Account: ${settings.bank_account}` : "Bank details not set in CMS yet.";
-    } else {
-      payPreview.textContent = "Pay in cash upon delivery.";
-    }
+    if (!payPreview) return;
+    payPreview.textContent = "Pay in cash upon delivery.";
   }
 
   function openOrderModal(item) {
+    if (!modal) return;
     selectedItem = item;
-    document.getElementById("modal-item-title").textContent = item.title || "Place Order";
-    document.getElementById("modal-item-price").textContent = item.price ? `Price: PKR ${item.price}` : "";
+    const mTitle = document.getElementById("modal-item-title");
+    const mPrice = document.getElementById("modal-item-price");
+    if (mTitle) mTitle.textContent = item.title || "Place Order";
+    if (mPrice) mPrice.textContent = item.price ? `Price: PKR ${item.price}` : "";
     updatePayPreview();
     modal.classList.add("open");
   }
 
-  paySelect.addEventListener("change", updatePayPreview);
-  document.getElementById("close-modal").addEventListener("click", () => modal.classList.remove("open"));
+  if (paySelect) paySelect.addEventListener("change", updatePayPreview);
+  if (closeModalBtn && modal) {
+    closeModalBtn.addEventListener("click", () => modal.classList.remove("open"));
+  }
 
-  document.getElementById("website-order-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("cust-name").value.trim();
-    const phone = document.getElementById("cust-phone").value.trim();
-    const address = document.getElementById("cust-address").value.trim();
-    const payment = paySelect.value;
-    const itemTitle = selectedItem ? selectedItem.title : "";
-    const itemPrice = selectedItem && selectedItem.price ? `PKR ${selectedItem.price}` : "";
+  if (orderForm) {
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById("cust-name");
+      const phoneEl = document.getElementById("cust-phone");
+      const addrEl = document.getElementById("cust-address");
+      const name = nameEl ? nameEl.value.trim() : "";
+      const phone = phoneEl ? phoneEl.value.trim() : "";
+      const address = addrEl ? addrEl.value.trim() : "";
+      const payment = paySelect ? paySelect.value : "Cash on Delivery";
+      const itemTitle = selectedItem && selectedItem.title ? selectedItem.title : "";
+      const itemPrice = selectedItem && selectedItem.price ? `PKR ${selectedItem.price}` : "";
 
-    const summary = `New Website Order - KISWAH\nOutfit: ${itemTitle} (${itemPrice})\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nPayment: ${payment}`;
-    const waPhone = (settings.whatsapp || "").replace(/\D/g, "");
+      const summary = `New Website Order - KISWAH\nOutfit: ${itemTitle} (${itemPrice})\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nPayment: ${payment}`;
+      const waPhone = (settings.whatsapp || "").replace(/\D/g, "");
 
-    if (waPhone) {
-      window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(summary)}`, "_blank");
-    } else {
-      alert("Order recorded:\n\n" + summary);
-    }
-    modal.classList.remove("open");
-    e.target.reset();
-  });
+      if (waPhone) {
+        window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(summary)}`, "_blank");
+      } else {
+        alert("Order recorded:\n\n" + summary);
+      }
+      if (modal) modal.classList.remove("open");
+      e.target.reset();
+    });
+  }
 
   renderProducts("All");
 })();
