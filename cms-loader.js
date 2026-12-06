@@ -36,26 +36,6 @@
     return obj;
   }
 
-  async function listGitHubFolder(folderPath) {
-    const cacheKey = `kiswah_dir_${folderPath}`;
-    try {
-      const res = await fetch(`https://api.github.com/repos/${repo}/contents/${folderPath}?ref=${branch}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) {
-          const names = data.map((f) => f.name);
-          try { localStorage.setItem(cacheKey, JSON.stringify(names)); } catch (_) {}
-          return names;
-        }
-      }
-    } catch (_) {}
-    try {
-      const cached = localStorage.getItem(cacheKey);
-      if (cached) return JSON.parse(cached);
-    } catch (_) {}
-    return [];
-  }
-
   function applySettingsToDom() {
     const annEl = document.getElementById("cms-announcement");
     if (annEl) annEl.textContent = settings.announcement || "Welcome to KISWAH";
@@ -111,13 +91,23 @@
     });
   }
 
-  // 1. Load Store Settings directly from raw GitHub (no API rate limit)
+  async function fetchTextWithFallback(localPath) {
+    const stamp = Date.now();
+    try {
+      const localRes = await fetch(`${localPath}?t=${stamp}`);
+      if (localRes.ok) return await localRes.text();
+    } catch (_) {}
+
+    const cleanPath = localPath.replace(/^\/+/, "");
+    const rawRes = await fetch(`${rawBase}/${cleanPath}?t=${stamp}`);
+    if (!rawRes.ok) throw new Error(`Failed to fetch ${cleanPath}`);
+    return await rawRes.text();
+  }
+
+  // 1. Load Store Settings
   try {
-    const sRes = await fetch(`${rawBase}/content/settings.yml?t=${Date.now()}`);
-    if (sRes.ok) {
-      const sText = await sRes.text();
-      settings = { ...settings, ...parseSimpleYaml(sText) };
-    }
+    const sText = await fetchTextWithFallback("/content/settings.yml");
+    settings = { ...settings, ...parseSimpleYaml(sText) };
   } catch (e) {
     console.error("Failed to load settings", e);
   }
@@ -151,27 +141,30 @@
     renderProducts(activeCategory);
   }
 
-  // 2. Load CMS Categories
-  const catNames = await listGitHubFolder("content/categories");
-  for (const fileName of catNames) {
+  // 2. Load file list from local cms-manifest.json
+  let manifest = { products: [], categories: [] };
+  try {
+    const mRes = await fetch(`/cms-manifest.json?t=${Date.now()}`);
+    if (mRes.ok) manifest = await mRes.json();
+  } catch (e) {
+    console.error("Failed to load cms-manifest.json", e);
+  }
+
+  // 3. Load CMS Categories
+  for (const fileName of manifest.categories || []) {
     if (!/\.(md|yml|yaml|json)$/i.test(fileName)) continue;
     try {
-      const res = await fetch(`${rawBase}/content/categories/${encodeURIComponent(fileName)}?t=${Date.now()}`);
-      if (!res.ok) continue;
-      const raw = await res.text();
+      const raw = await fetchTextWithFallback(`/content/categories/${encodeURIComponent(fileName)}`);
       const catData = fileName.endsWith(".json") ? JSON.parse(raw) : parseSimpleYaml(raw);
       if (catData.name) addCategoryFilterButton(catData.name);
     } catch (_) {}
   }
 
-  // 3. Load CMS Products
-  const productNames = await listGitHubFolder("products");
-  for (const fileName of productNames) {
+  // 4. Load CMS Products
+  for (const fileName of manifest.products || []) {
     if (!fileName.endsWith(".md")) continue;
     try {
-      const res = await fetch(`${rawBase}/products/${encodeURIComponent(fileName)}?t=${Date.now()}`);
-      if (!res.ok) continue;
-      const raw = await res.text();
+      const raw = await fetchTextWithFallback(`/products/${encodeURIComponent(fileName)}`);
       const parsed = parseSimpleYaml(raw);
       if (parsed.title || parsed.price || parsed.image) {
         allProducts.push(parsed);
