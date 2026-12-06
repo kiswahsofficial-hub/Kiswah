@@ -12,6 +12,7 @@
       --muted: #6e6a64;
       --border: #e6e2da;
       --accent: #8c2d19;
+      --gold: #a67c52;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -50,7 +51,8 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--gold);
+      font-family: Georgia, serif;
       margin: 0 auto;
     }
     .hero {
@@ -190,41 +192,116 @@
       background: #ffffff;
       color: var(--ink);
     }
-    .payments-strip {
-      background: var(--surface);
+    .services-strip {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 32px 20px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 28px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      text-align: center;
     }
-    .payments-inner {
+    .service-item .icon {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    .service-item h4 {
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .service-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .reviews-section {
       max-width: 1240px;
-      margin: 0 auto;
+      margin: 36px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .reviews-section h3 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .reviews-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .reviews-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
+      text-align: left;
     }
-    .pay-box {
-      background: #ffffff;
+    .review-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 16px;
+      padding: 18px;
     }
-    .pay-box h4 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.88rem;
       margin-bottom: 6px;
     }
-    .pay-box p {
+    .review-text {
       font-size: 0.88rem;
-      color: var(--ink);
-      word-break: break-word;
+      margin-bottom: 8px;
+    }
+    .review-author {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
     footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
       text-align: center;
-      padding: 28px 20px;
+      padding: 36px 20px 28px;
       font-size: 0.85rem;
       color: var(--muted);
+    }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .footer-contact {
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
     }
     .empty-state {
       grid-column: 1 / -1;
@@ -232,6 +309,49 @@
       padding: 48px 20px;
       color: var(--muted);
       border: 1px dashed var(--border);
+    }
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      z-index: 40;
+    }
+    /* Recent Purchase Popup */
+    .sales-popup {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      max-width: 300px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 12px 30px 12px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      z-index: 39;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    .sales-popup-close {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: none;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--muted);
     }
     /* Website Order Modal */
     .modal-backdrop {
@@ -302,7 +422,7 @@
     </div>
   </section>
 
-  <nav class="filters" id="category-filters">
+  <nav class="filters" id="category-filters" data-cms-categories="content/categories">
     <button class="filter-btn active" data-cat="All">All</button>
     <button class="filter-btn" data-cat="Ready to Wear">Ready to Wear</button>
     <button class="filter-btn" data-cat="Unstitched">Unstitched</button>
@@ -314,24 +434,75 @@
     <div class="empty-state">Loading collection...</div>
   </main>
 
-  <section class="payments-strip">
-    <div class="payments-inner">
-      <div class="pay-box">
-        <h4>JazzCash</h4>
-        <p id="pay-jazzcash">Add details in CMS Store Settings</p>
+  <section class="services-strip">
+    <div class="service-item">
+      <div class="icon">🚚</div>
+      <h4>Free Shipping</h4>
+      <p>Always Free Shipping</p>
+    </div>
+    <div class="service-item">
+      <div class="icon">💬</div>
+      <h4>Chat With Us On</h4>
+      <p><a id="cms-wa-text" href="https://wa.me/971500000000" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">WhatsApp +971 50 000 0000</a></p>
+    </div>
+    <div class="service-item">
+      <div class="icon">💵</div>
+      <h4>Cash on Delivery</h4>
+      <p>Always Pay Cash On Delivery</p>
+    </div>
+  </section>
+
+  <section class="reviews-section">
+    <h3>Let customers speak for us</h3>
+    <p class="reviews-sub">★★★★★ from verified shoppers</p>
+    <div class="reviews-grid" id="cms-reviews">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Fabric quality and stitching are top-notch. Arrived neatly packed."</p>
+        <div class="review-author">— Ayesha K.</div>
       </div>
-      <div class="pay-box">
-        <h4>EasyPaisa</h4>
-        <p id="pay-easypaisa">Add details in CMS Store Settings</p>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Exact color and fit as shown. Super easy ordering experience."</p>
+        <div class="review-author">— Fatima R.</div>
       </div>
-      <div class="pay-box">
-        <h4>Bank Transfer</h4>
-        <p id="pay-bank">Add details in CMS Store Settings</p>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Great collection and quick responses on WhatsApp."</p>
+        <div class="review-author">— Zainab M.</div>
       </div>
     </div>
   </section>
 
-  <footer id="cms-footer">KISWAH</footer>
+  <footer id="cms-footer">
+    <div class="social-row">
+      <a id="cms-facebook" class="social-btn" href="https://facebook.com/kiswahsofficial" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+      <a id="cms-instagram" class="social-btn" href="https://instagram.com/kiswahsofficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+      <a id="cms-tiktok" class="social-btn" href="https://tiktok.com/@kiswahsofficial" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a>
+      <a id="cms-youtube" class="social-btn" href="https://youtube.com/@kiswahsofficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
+    </div>
+    <div class="footer-contact">
+      <div>📍 Dubai, UAE &amp; Pakistan</div>
+      <div>📞 Phone: <span id="cms-phone">+971 50 000 0000</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="#category-filters">Categories</a>
+      <a href="#" onclick="return false;">Cash on Delivery T&amp;C</a>
+      <a href="#" onclick="return false;">Privacy Policy</a>
+      <a href="#" onclick="return false;">Return &amp; Exchange</a>
+      <a id="cms-track-order" href="https://wa.me/971500000000?text=Hi%20KISWAH%2C%20I%20would%20like%20to%20track%20my%20order" target="_blank" rel="noopener noreferrer">Track Your Order</a>
+    </div>
+    <p>© 2026 All rights reserved by KISWAH</p>
+  </footer>
+
+  <a id="cms-wa-float" class="wa-float" href="https://wa.me/971500000000" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">💬</a>
+
+  <div class="sales-popup" id="sales-popup">
+    <button type="button" class="sales-popup-close" id="close-sales-popup" aria-label="Close">×</button>
+    <div style="color: var(--muted); font-size: 0.7rem;">Someone purchased</div>
+    <div id="sales-popup-product" style="font-weight: 600; margin: 2px 0;">Luxury Embroidered Suit</div>
+    <div id="sales-popup-meta" style="color: var(--muted); font-size: 0.7rem;">20 minutes ago • Dubai, UAE</div>
+  </div>
 
   <!-- Online Website Order Modal -->
   <div class="modal-backdrop" id="order-modal">
@@ -356,9 +527,6 @@
           <label>Payment Method</label>
           <select id="cust-payment">
             <option value="Cash on Delivery">Cash on Delivery</option>
-            <option value="JazzCash">JazzCash</option>
-            <option value="EasyPaisa">EasyPaisa</option>
-            <option value="Bank Transfer">Bank Transfer</option>
           </select>
         </div>
         <div class="pay-details-preview" id="modal-pay-info">
@@ -371,6 +539,155 @@
       </form>
     </div>
   </div>
+
+  <script>
+    (function () {
+      const filtersNav = document.getElementById("category-filters");
+      const productsGrid = document.getElementById("cms-products");
+
+      function applyCategoryFilter(selectedCat) {
+        const buttons = filtersNav ? filtersNav.querySelectorAll(".filter-btn") : [];
+        buttons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.cat === selectedCat);
+        });
+
+        if (!productsGrid) return;
+        const cards = productsGrid.querySelectorAll(".product-card");
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cardCat = (card.dataset.cat || card.getAttribute("data-category") || "").trim();
+          const show = !selectedCat || selectedCat.toLowerCase() === "all" || cardCat.toLowerCase() === selectedCat.toLowerCase();
+          card.style.display = show ? "" : "none";
+          if (show) visibleCount++;
+        });
+
+        let filterEmpty = productsGrid.querySelector(".filter-empty-state");
+        if (visibleCount === 0 && cards.length > 0) {
+          if (!filterEmpty) {
+            filterEmpty = document.createElement("div");
+            filterEmpty.className = "empty-state filter-empty-state";
+            productsGrid.appendChild(filterEmpty);
+          }
+          filterEmpty.textContent = `No products found in "${selectedCat}".`;
+        } else if (filterEmpty) {
+          filterEmpty.remove();
+        }
+      }
+
+      if (filtersNav) {
+        filtersNav.addEventListener("click", (e) => {
+          const btn = e.target.closest(".filter-btn");
+          if (!btn) return;
+          applyCategoryFilter(btn.dataset.cat || "All");
+        });
+      }
+
+      // Expose helper so cms-loader.js can append new CMS categories cleanly
+      window.kiswahAddCategoryButton = function (categoryName) {
+        if (!filtersNav || !categoryName) return;
+        const cleanName = String(categoryName).trim();
+        if (!cleanName) return;
+        const exists = Array.from(filtersNav.querySelectorAll(".filter-btn")).some(
+          (b) => (b.dataset.cat || "").toLowerCase() === cleanName.toLowerCase()
+        );
+        if (exists) return;
+
+        const btn = document.createElement("button");
+        btn.className = "filter-btn";
+        btn.dataset.cat = cleanName;
+        btn.textContent = cleanName;
+        filtersNav.appendChild(btn);
+      };
+
+      // Also auto-add buttons if cms-loader.js adds product cards with new categories
+      if (productsGrid && typeof MutationObserver !== "undefined") {
+        const observer = new MutationObserver(() => {
+          productsGrid.querySelectorAll(".product-card").forEach((card) => {
+            const cat = (card.dataset.cat || card.getAttribute("data-category") || "").trim();
+            if (cat) window.kiswahAddCategoryButton(cat);
+          });
+        });
+        observer.observe(productsGrid, { childList: true, subtree: true });
+      }
+
+      // Load social & contact links from content/settings.yml if present
+      fetch("content/settings.yml?v=" + Date.now())
+        .then((res) => (res.ok ? res.text() : ""))
+        .then((yamlText) => {
+          if (!yamlText) return;
+          const extract = (key) => {
+            const match = yamlText.match(new RegExp(`^\\s*${key}\\s*:\\s*["']?([^"'\\r\\n]+)["']?`, "im"));
+            return match ? match[1].trim() : "";
+          };
+
+          const fb = extract("facebook");
+          const ig = extract("instagram");
+          const tt = extract("tiktok");
+          const yt = extract("youtube");
+          const wa = extract("whatsapp").replace(/[^\d]/g, "");
+          const phone = extract("phone");
+
+          if (fb && document.getElementById("cms-facebook")) document.getElementById("cms-facebook").href = fb;
+          if (ig && document.getElementById("cms-instagram")) document.getElementById("cms-instagram").href = ig;
+          if (tt && document.getElementById("cms-tiktok")) document.getElementById("cms-tiktok").href = tt;
+          if (yt && document.getElementById("cms-youtube")) document.getElementById("cms-youtube").href = yt;
+
+          if (wa) {
+            const waUrl = `https://wa.me/${wa}`;
+            if (document.getElementById("cms-wa-float")) document.getElementById("cms-wa-float").href = waUrl;
+            if (document.getElementById("cms-wa-text")) {
+              document.getElementById("cms-wa-text").href = waUrl;
+              document.getElementById("cms-wa-text").textContent = `WhatsApp +${wa}`;
+            }
+            if (document.getElementById("cms-track-order")) {
+              document.getElementById("cms-track-order").href = `${waUrl}?text=Hi%20KISWAH%2C%20I%20would%20like%20to%20track%20my%20order`;
+            }
+          }
+          if (phone && document.getElementById("cms-phone")) {
+            document.getElementById("cms-phone").textContent = phone;
+          }
+        })
+        .catch(() => {});
+
+      // Recent purchase popup rotation
+      const popup = document.getElementById("sales-popup");
+      const popupProduct = document.getElementById("sales-popup-product");
+      const popupMeta = document.getElementById("sales-popup-meta");
+      const closePopupBtn = document.getElementById("close-sales-popup");
+
+      const recentOrders = [
+        { item: "Luxury Embroidered Suit", meta: "20 minutes ago • Dubai, UAE" },
+        { item: "Unstitched Lawn 3-Piece", meta: "34 minutes ago • Karachi, Pakistan" },
+        { item: "Ready to Wear Silk Kurta", meta: "49 minutes ago • Lahore, Pakistan" },
+        { item: "Festive Velvet Collection", meta: "1 hour ago • Sharjah, UAE" }
+      ];
+      let orderIdx = 0;
+
+      if (closePopupBtn && popup) {
+        closePopupBtn.addEventListener("click", () => {
+          popup.style.display = "none";
+        });
+      }
+
+      function showNextPopup() {
+        if (!popup || !popupProduct || !popupMeta) return;
+        const current = recentOrders[orderIdx % recentOrders.length];
+        popupProduct.textContent = current.item;
+        popupMeta.textContent = current.meta;
+        popup.style.display = "block";
+        orderIdx++;
+        setTimeout(() => {
+          popup.style.display = "none";
+        }, 6000);
+      }
+
+      setTimeout(() => {
+        showNextPopup();
+        setInterval(showNextPopup, 16000);
+      }, 4000);
+    })();
+  </script>
 
   <script src="/cms-loader.js" defer></script>
 </body>
