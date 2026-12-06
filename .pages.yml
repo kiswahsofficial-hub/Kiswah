@@ -7,7 +7,6 @@ content:
     label: Products
     path: products
     type: collection
-    format: json
     fields:
       - name: title
         label: Outfit Name
@@ -33,15 +32,11 @@ content:
     label: Categories
     path: content/categories
     type: collection
-    format: json
     fields:
       - name: name
         label: Category Name
         type: string
         required: true
-      - name: order
-        label: Sort Order
-        type: number
 
   - name: settings
     label: Store Settings
@@ -77,6 +72,7 @@ content:
         type: string
       - name: youtube
         label: YouTube URL
+        type: string
       - name: footer_note
         label: Footer Note
         type: string
