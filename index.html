@@ -403,6 +403,115 @@
       cursor: pointer;
       border: 1px solid var(--ink);
     }
+    /* 3D Hanging Rack Showcase */
+    .kiswah-3d-rack-section {
+      background: radial-gradient(circle at 50% 20%, #262626 0%, #111111 75%);
+      color: #f5f2eb;
+      padding: 56px 24px 64px;
+      overflow: hidden;
+    }
+    .rack-header {
+      max-width: 1200px;
+      margin: 0 auto 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .rack-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .rack-heading {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(1.8rem, 4.5vw, 3.25rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .rack-stage {
+      position: relative;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-top: 14px;
+    }
+    .rack-bar {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45) 15%, rgba(166, 124, 82, 0.85) 50%, rgba(255, 255, 255, 0.45) 85%, transparent);
+      margin-bottom: 12px;
+    }
+    .rack-items {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding: 10px 12px 26px;
+      scroll-snap-type: x mandatory;
+      perspective: 1100px;
+    }
+    .hanger-item {
+      position: relative;
+      flex: 0 0 210px;
+      scroll-snap-align: center;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .hanger-hook {
+      width: 2px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.55);
+      margin: 0 auto;
+    }
+    .hanger-yoke {
+      width: 68px;
+      height: 10px;
+      border-top: 2px solid rgba(255, 255, 255, 0.75);
+      border-radius: 50% 50% 0 0;
+      margin: 0 auto -2px;
+    }
+    .hanger-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 22px 38px rgba(0, 0, 0, 0.55);
+      transform: rotateY(-8deg) rotateX(2deg);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .hanger-item:hover .hanger-card {
+      transform: rotateY(0deg) rotateX(0deg) translateY(-6px) translateZ(24px);
+      border-color: rgba(166, 124, 82, 0.8);
+      box-shadow: 0 30px 48px rgba(0, 0, 0, 0.75);
+    }
+    .hanger-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .hanger-meta {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .hanger-title {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hanger-price {
+      color: var(--gold);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -422,7 +531,6 @@
     </div>
   </section>
 
-  <nav class="filters" id="category-filters" data-cms-categories="content/categories">
   <section class="kiswah-3d-rack-section">
     <div class="rack-header">
       <span class="rack-eyebrow">KISWAH ATELIER</span>
@@ -434,7 +542,7 @@
     </div>
   </section>
 
-
+  <nav class="filters" id="category-filters" data-cms-categories="content/categories">
     <button class="filter-btn active" data-cat="All">All</button>
     <button class="filter-btn" data-cat="Ready to Wear">Ready to Wear</button>
     <button class="filter-btn" data-cat="Unstitched">Unstitched</button>
@@ -669,10 +777,10 @@
       const closePopupBtn = document.getElementById("close-sales-popup");
 
       const recentOrders = [
-        { item: "Luxury Embroidered Suit", meta: "20 minutes ago • Islambad, Pakistan" },
+        { item: "Luxury Embroidered Suit", meta: "20 minutes ago • Islamabad, Pakistan" },
         { item: "Unstitched 3-Piece", meta: "34 minutes ago • Karachi, Pakistan" },
         { item: "Ready to Wear", meta: "49 minutes ago • Lahore, Pakistan" },
-        { item: "Festive Collection", meta: "1 hour ago • Multa, Pakistan" }
+        { item: "Festive Collection", meta: "1 hour ago • Multan, Pakistan" }
       ];
       let orderIdx = 0;
 
