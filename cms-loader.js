@@ -278,5 +278,35 @@
     });
   }
 
+  function render3DHangRack() {
+    const rack = document.getElementById("cms-3d-rack");
+    if (!rack || !allProducts.length) return;
+
+    const featured = allProducts.filter((p) => p.badge).slice(0, 6);
+    const rackItems = featured.length ? featured : allProducts.slice(0, 6);
+
+    rack.innerHTML = "";
+    rackItems.forEach((item) => {
+      const title = item.title || "Untitled";
+      const price = item.price ? `PKR ${item.price}` : "";
+      const el = document.createElement("div");
+      el.className = "hanger-item";
+      el.innerHTML = `
+        <div class="hanger-hook"></div>
+        <div class="hanger-yoke"></div>
+        <div class="hanger-card">
+          ${item.image ? `<img src="${item.image}" alt="${title}">` : ""}
+          <div class="hanger-meta">
+            <span class="hanger-title">${title}</span>
+            <span class="hanger-price">${price}</span>
+          </div>
+        </div>
+      `;
+      el.addEventListener("click", () => openOrderModal(item));
+      rack.appendChild(el);
+    });
+  }
+
   renderProducts("All");
+  render3DHangRack();
 })();
